@@ -14,7 +14,7 @@ from ai.backend.manager.views.sokovan.session_creation import (
     SessionSpecContext,
 )
 
-_RESERVED_PORTS: frozenset[int] = frozenset({2000, 2001, 2200, 7681})
+_RESERVED_PORTS: frozenset[int] = frozenset({2000, 2001, 2200, 7681, 7682})
 
 
 class ServicePortRule(SessionSpecValidatorRule):

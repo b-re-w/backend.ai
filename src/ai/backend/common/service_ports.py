@@ -63,9 +63,9 @@ def parse_service_ports(
                 )
             if p >= 65535:
                 raise exception_cls(f"The service port number {p} must be smaller than 65535.")
-            if p in (2000, 2001, 2002, 2003, 2200, 7681):
+            if p in (2000, 2001, 2002, 2003, 2200, 7681, 7682):
                 raise exception_cls(
-                    "The service ports 2000 to 2003, 2200 and 7681 are reserved for internal use."
+                    "The service ports 2000 to 2003, 2200, 7681 and 7682 are reserved for internal use."
                 )
             used_ports.add(p)
         items.append({

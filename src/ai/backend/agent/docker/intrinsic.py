@@ -1256,7 +1256,7 @@ class HostNetworkPlugin(AbstractNetworkAgentPlugin[DockerKernel]):
         }
         for index, port_info in enumerate(kernel.service_ports):
             port_name = port_info["name"]
-            if port_name in ("sshd", "ttyd"):
+            if port_name in ("sshd", "ttyd", "herdr"):
                 intrinsic_ports[port_name] = host_ports[index + 2]
 
         await current_loop().run_in_executor(
@@ -1276,7 +1276,7 @@ class HostNetworkPlugin(AbstractNetworkAgentPlugin[DockerKernel]):
         }
         for index, port_info in enumerate(kernel.service_ports):
             port_name = port_info["name"]
-            if port_name in ("sshd", "ttyd"):
+            if port_name in ("sshd", "ttyd", "herdr"):
                 intrinsic_ports[port_name] = host_ports[index + 2]
 
         return ContainerNetworkInfo(

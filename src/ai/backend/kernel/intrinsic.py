@@ -192,3 +192,29 @@ async def prepare_ttyd_service(service_info: Mapping[str, Any]) -> tuple[list[st
     if shell != "ash":  # Currently prebuilt tmux in Alpine-based containers is not supported.
         cmdargs += ["-c", f"export SHELL=/bin/{shell}; /opt/kernel/tmux -2 attach"]
     return cmdargs, {}
+
+
+async def prepare_herdr_service(
+    service_info: Mapping[str, Any],
+) -> tuple[list[str], dict[str, str]]:
+    # herdr has a client/server split: running "herdr" attaches to the persistent session
+    # (starting the detached server on first use), so re-opening the app reattaches to the
+    # same workspaces and the server survives the ttyd per-connection process being killed.
+    shell = "sh"
+    if Path("/bin/zsh").exists():
+        shell = "zsh"
+    elif Path("/bin/bash").exists():
+        shell = "bash"
+    elif Path("/bin/ash").exists():
+        shell = "ash"
+
+    cmdargs = [
+        "/opt/kernel/ttyd",
+        "-W",
+        "-p",
+        service_info["port"],
+        f"/bin/{shell}",
+        "-c",
+        f"export SHELL=/bin/{shell}; exec /opt/kernel/herdr",
+    ]
+    return cmdargs, {}
